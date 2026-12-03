@@ -2,21 +2,13 @@
 
 OpsPilot is a teaching project for building an agent that investigates internal requests and takes reviewed actions. Phase 1 provides a runnable TypeScript agent loop with deterministic inference and a local payment fixture.
 
-## Run the demo
+Start with the [approved plan and handoff status](docs/PLAN.md) for the architecture, completed work and next phase. Follow the [repository working rules](AGENTS.md) for verification, commits and phase reviews.
 
-Use Node.js 22.12 or newer. From the repository root, run:
+## Quickstart status
 
-```sh
-npm ci
-npm run demo
-```
+The required quickstart after cloning is `docker compose up --build` from the repository root. Phase 1 predates the Compose setup. The [handoff status](docs/PLAN.md#handoff-status) tracks this gap.
 
 The demo asks about order `demo-42`. The first decision looks up its payment, the executor returns `declined`, and the second decision produces an answer using that observation. The terminal prints both steps' outcome and the recorded lookup. Everything runs locally without credentials.
-
-```sh
-npm test
-npm run typecheck
-```
 
 ## Follow a run
 
