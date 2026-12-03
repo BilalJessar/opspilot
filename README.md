@@ -2,13 +2,39 @@
 
 OpsPilot is a teaching project for building an agent that investigates internal requests and takes reviewed actions. Phase 1 provides a runnable TypeScript agent loop with deterministic inference and a local payment fixture.
 
-Start with the [approved plan and handoff status](docs/PLAN.md) for the architecture, completed work and next phase. Follow the [repository working rules](AGENTS.md) for verification, commits and phase reviews.
+## Quickstart
 
-## Quickstart status
+Use Docker Desktop with Linux containers on Windows or macOS, or Docker Engine with Compose v2 on Linux. The first build needs internet access. The demo needs no free ports, local Node.js installation, or API key.
 
-The required quickstart after cloning is `docker compose up --build` from the repository root. Phase 1 predates the Compose setup. The [handoff status](docs/PLAN.md#handoff-status) tracks this gap.
+```sh
+git clone https://github.com/BilalJessar/opspilot.git
+cd opspilot
+docker compose up --build
+```
 
-The demo asks about order `demo-42`. The first decision looks up its payment, the executor returns `declined`, and the second decision produces an answer using that observation. The terminal prints both steps' outcome and the recorded lookup. Everything runs locally without credentials.
+Startup creates a local `.env` if missing, runs strict typechecking and tests, then investigates order `demo-42` with MockProvider. Look for a completed run with a `declined` payment observation, followed by the next commands and an exit code of 0.
+
+### Everyday commands
+
+Run these from the repository root. Repeat the quickstart command after editing source to rebuild the image.
+
+```sh
+docker compose up --build                 # Build and run, or restart
+docker compose run --rm app npm run demo
+docker compose run --rm app npm test
+docker compose run --rm app npm run typecheck
+docker compose down                       # Stop and remove project containers
+```
+
+Use `docker compose down -v` to also reset Compose-managed volumes. The current demo keeps its sandbox data in memory and starts fresh each run. Your checkout's `.env` persists.
+
+### Troubleshooting
+
+- **Docker isn't running.** Start Docker Desktop or the Linux Docker daemon, wait for it to become ready, then repeat the quickstart.
+- **Port in use.** The CLI demo publishes no ports. When the API (8080) and dashboard (3000) arrive, stop the process using the indicated host port or change its Compose port mapping.
+- **Windows shell errors mentioning carriage returns.** Save `docker/start.sh` with LF line endings and rebuild. The repository enforces LF for shell scripts on checkout.
+
+See the [phase plan](docs/PLAN.md) and [repository working rules](AGENTS.md) for milestones and review gates.
 
 ## Follow a run
 

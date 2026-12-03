@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    volumes:
+      # Only the startup script writes here, to initialize the checkout's .env.
+      - .:/checkout
+
+  # Phase 3b: healthchecked PostgreSQL and Redis, a migration job, then API
+  # (8080) and worker gated on healthy dependencies and successful migrations.
+  # Phase 4: dashboard (3000) waits for a healthy API.

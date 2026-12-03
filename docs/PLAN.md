@@ -4,7 +4,7 @@
 
 **Phase 1 is done. Phase 2 is pending and awaits maintainer approval.** The [payment demo](../packages/agent-core/examples/investigate.ts) runs a scripted lookup and answers from the observation. The [runtime tests](../packages/agent-core/test/run.test.ts) cover success, concurrent reuse of a mock script, limits, timeouts and retry behavior. The Phase 1 closeout recorded ten passing tests, a passing strict typecheck and a successful demo using host Node.js.
 
-The repository has no Compose manifest yet. The required fresh-clone quickstart, `docker compose up --build`, and container verification are outstanding. Establish the Compose baseline when implementation resumes and verify Phase 1 inside it. Use the [standing rules](../AGENTS.md) for subsequent work.
+The Docker baseline is verified. After `docker compose down -v`, `docker compose up --build` installed the lockfile dependencies inside the image, created the checkout's missing .env, passed strict typechecking and all ten tests, and completed the payment demo in two steps. Extend this command to showcase each phase's newest working feature.
 
 ## Approved architecture
 

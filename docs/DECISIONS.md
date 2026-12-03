@@ -15,3 +15,10 @@
 ## ADR 004 — Use a local single-tenant reviewer (accepted for the prototype)
 
 **Context.** The local demo needs an attributable approval record. **Decision.** Associate decisions with a local reviewer identity in a single tenant. **Consequence.** The identity is a prototype convention. A shared deployment requires authenticated sessions, verified reviewer identity, authorization and tenant isolation.
+## ADR 005 — Docker-first, one-command setup
+
+**Decision.** Compose builds a Node 22 image with `npm ci` from the committed lockfile. Its default command initializes the checkout's environment file, verifies the project and runs the current demo. Use this same entry point for future services.
+
+**Alternatives considered.** Host npm would require a matching local Node installation. Installing packages into a bind-mounted checkout would mix host and Linux dependencies.
+
+**Consequences.** Dependencies stay inside the image. The first build needs network access and source changes require a rebuild. One-off Compose commands reuse the built image.
