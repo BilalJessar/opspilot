@@ -1,6 +1,6 @@
 # OpsPilot
 
-OpsPilot is a teaching project for building an agent that investigates internal requests and takes reviewed actions. Phase 1 provides a runnable TypeScript agent loop with deterministic inference and a local payment fixture.
+OpsPilot is a teaching project for building an agent that investigates internal requests and takes reviewed actions. The current demo follows a support ticket to its payment record using deterministic inference and run-scoped sandbox tools.
 
 ## Quickstart
 
@@ -12,7 +12,7 @@ cd opspilot
 docker compose up --build
 ```
 
-Startup creates a local `.env` if missing, runs strict typechecking and tests, then investigates order `demo-42` with MockProvider. Look for a completed run with a `declined` payment observation, followed by the next commands and an exit code of 0.
+Startup creates a local `.env` if missing, runs strict typechecking and tests, then investigates ticket `ticket-17` with MockProvider. Look for two observations, one linking the ticket to order `demo-42` and another reporting its payment as `declined`. The app prints the answer and next commands, then exits with code 0.
 
 ### Everyday commands
 
@@ -48,7 +48,7 @@ flowchart LR
     L -->|Limit or failure| S[Stopped run]
 ```
 
-Start with [the demo](packages/agent-core/examples/investigate.ts), then read [the loop](packages/agent-core/src/run.ts) and [its tests](packages/agent-core/test/run.test.ts). A script entry is one decision. A function entry can inspect the request and previous observations.
+Start with [the demo](apps/demo/investigate.ts), then read [the tool registry](packages/tools/src/index.ts) and [the loop](packages/agent-core/src/run.ts). The demo injects a fresh sandbox into each run. Each tool has a description, risk classification and Zod argument schema. The provider sees JSON Schema derived from that same definition. The investigation only reads records. The sandbox can also store a draft in memory.
 
 ## Milestones
 

@@ -11,7 +11,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "demo": "tsx packages/agent-core/examples/investigate.ts"
+    "demo": "tsx apps/demo/investigate.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

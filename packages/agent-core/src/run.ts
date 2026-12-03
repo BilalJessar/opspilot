@@ -61,6 +61,7 @@ export async function runAgent(
   }
 
   const observations: Observation[] = [];
+  const catalog = tools.catalog ? { tools: tools.catalog } : {};
   const deadline = performance.now() + limits.timeoutMs;
   let steps = 0;
   let failure: StopReason = "provider_error";
@@ -69,7 +70,7 @@ export async function runAgent(
       steps++;
       failure = "provider_error";
       const decision = await withRetries(
-        signal => provider.decide({ request, observations }, signal), limits, deadline,
+        signal => provider.decide({ request, observations, ...catalog }, signal), limits, deadline,
       );
       if (decision.kind === "final") {
         return { status: "completed", answer: decision.answer, steps, observations };

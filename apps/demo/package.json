@@ -1,0 +1,9 @@
+{
+  "name": "@opspilot/demo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@opspilot/agent-core": "0.1.0",
+    "@opspilot/tools": "0.1.0"
+  }
+}

@@ -17,13 +17,22 @@ export interface Observation {
 export interface Context {
   request: string;
   observations: readonly Observation[];
+  tools?: readonly ToolDescription[];
 }
 
 export interface Provider {
   decide(context: Context, signal: AbortSignal): Promise<Decision>;
 }
 
+export interface ToolDescription {
+  name: string;
+  description: string;
+  risk: "read" | "write" | "destructive";
+  inputSchema: Readonly<Record<string, unknown>>;
+}
+
 export interface ToolExecutor {
+  catalog?: readonly ToolDescription[];
   execute(call: ToolCall, signal: AbortSignal): Promise<Json>;
 }
 

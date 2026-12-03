@@ -17,5 +17,5 @@ if [ ! -e /checkout/.env ]; then
 fi
 step "Typecheck" npm run typecheck
 step "Tests" npm test
-step "Payment investigation demo (MockProvider)" npm run demo
+step "Sandbox investigation: support ticket and payment lookup (MockProvider)" npm run demo
 printf '\nWhat to run next:\n  docker compose run --rm app npm run demo\n  docker compose run --rm app npm test\n'

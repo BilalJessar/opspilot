@@ -1,0 +1,11 @@
+{
+  "name": "@opspilot/tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@opspilot/agent-core": "0.1.0",
+    "zod": "^4.1.0"
+  }
+}
